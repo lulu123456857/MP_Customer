@@ -30,6 +30,7 @@ class RecipeAdapter(
         val tastes: TextView = view.findViewById(R.id.txtCardTastes)
         val likes: TextView = view.findViewById(R.id.txtCardLikes)
         val imgSave: ImageView = view.findViewById(R.id.imgCardSave)
+        val imgLike: ImageView = view.findViewById(R.id.imgCardLike)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -49,6 +50,12 @@ class RecipeAdapter(
         holder.imgSave.setImageResource(
             if (r.saved) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
         )
+
+        if (r.recipe != null && likedRecipes.contains(r.recipe)) {
+            holder.imgLike.setImageResource(R.drawable.ic_favorite)
+        } else {
+            holder.imgLike.setImageResource(R.drawable.ic_favorite_border)
+        }
         holder.itemView.setOnClickListener { onClick(r) }
     }
 

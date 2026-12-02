@@ -196,6 +196,14 @@ class SearchActivity : AppCompatActivity() {
         card.findViewById<TextView>(R.id.txtCardTastes).text = recipe.tastes
         card.findViewById<TextView>(R.id.txtCardLikes).text = recipe.likes.toString()
 
+        // 좋아요한 레시피면 꽉 찬 하트, 아니면 빈 하트
+        val imgCardLike = card.findViewById<ImageView>(R.id.imgCardLike)
+        if (likedRecipes.contains(recipe)) {
+            imgCardLike.setImageResource(R.drawable.ic_favorite)
+        } else {
+            imgCardLike.setImageResource(R.drawable.ic_favorite_border)
+        }
+
         // 북마크: 저장 상태에 맞게 보여주고, 누르면 보관함에 넣거나 빼기
         val imgCardSave = card.findViewById<ImageView>(R.id.imgCardSave)
         if (savedRecipes.contains(recipe)) {

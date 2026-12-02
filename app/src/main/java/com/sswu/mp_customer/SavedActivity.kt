@@ -115,6 +115,14 @@ class SavedActivity : AppCompatActivity() {
         card.findViewById<TextView>(R.id.txtCardTastes).text = recipe.tastes
         card.findViewById<TextView>(R.id.txtCardLikes).text = recipe.likes.toString()
 
+        // 좋아요한 레시피면 꽉 찬 하트, 아니면 빈 하트
+        val imgCardLike = card.findViewById<ImageView>(R.id.imgCardLike)
+        if (likedRecipes.contains(recipe)) {
+            imgCardLike.setImageResource(R.drawable.ic_favorite)
+        } else {
+            imgCardLike.setImageResource(R.drawable.ic_favorite_border)
+        }
+
         // [변경] 북마크 해제 시 Firestore에서도 제거
         val imgCardSave = card.findViewById<ImageView>(R.id.imgCardSave)
         imgCardSave.setOnClickListener {
