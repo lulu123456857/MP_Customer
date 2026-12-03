@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MP_Customer"
+rootProject.name = "Customer"
 include(":app")
  
